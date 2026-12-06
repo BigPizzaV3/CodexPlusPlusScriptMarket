@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-06T16:03:25.451Z",
+  "generatedAt": "2026-12-06T22:47:20.344Z",
   "total": 28,
   "entries": [
     {
@@ -37,7 +37,7 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/54494427?v=4",
       "description": "在 Codex++ 输入栏下方实时显示吞吐速度（tok/s）、缓存命中率与累计消耗量，悬停可查看工具耗时、上下文占用、单次调用柱状图、TOP 3 消耗及多时段统计。",
       "stars": 1,
-      "downloads": 89,
+      "downloads": 90,
       "license": "MIT",
       "defaultBranch": "main",
       "pushedAt": "2026-11-18T01:07:13Z",
@@ -118,33 +118,6 @@
       "lowQuality": false
     },
     {
-      "repo": "YOUIMARK/codexpp-hide-codexpp-sidebar",
-      "url": "https://github.com/YOUIMARK/codexpp-hide-codexpp-sidebar",
-      "owner": "YOUIMARK",
-      "ownerAvatar": "https://avatars.githubusercontent.com/u/270670451?v=4",
-      "description": "隐藏 Codex++ 在 Codex 左侧导航栏添加的入口，不影响 Codex 原生按钮。",
-      "stars": 1,
-      "downloads": 25,
-      "license": "MIT",
-      "defaultBranch": "main",
-      "pushedAt": "2026-11-24T13:50:24Z",
-      "id": "hide-codexpp-sidebar",
-      "name": "隐藏 Codex++ 侧栏按钮",
-      "version": "1.1.1",
-      "author": "YOUIMARK",
-      "homepage": "",
-      "icon": "",
-      "preview": "",
-      "screenshots": [],
-      "keywords": [],
-      "safetyProfile": {
-        "level": "appearance",
-        "label": "仅改外观",
-        "summary": "仅在界面运行脚本或样式，不启动后台、不接管模型请求、不调用本地接口"
-      },
-      "lowQuality": false
-    },
-    {
       "repo": "Lphal/codex-force-cua-gates",
       "url": "https://github.com/Lphal/codex-force-cua-gates",
       "owner": "Lphal",
@@ -199,6 +172,33 @@
       "lowQuality": false
     },
     {
+      "repo": "YOUIMARK/codexpp-hide-codexpp-sidebar",
+      "url": "https://github.com/YOUIMARK/codexpp-hide-codexpp-sidebar",
+      "owner": "YOUIMARK",
+      "ownerAvatar": "https://avatars.githubusercontent.com/u/270670451?v=4",
+      "description": "隐藏 Codex++ 在 Codex 左侧导航栏添加的入口，不影响 Codex 原生按钮。",
+      "stars": 1,
+      "downloads": 25,
+      "license": "MIT",
+      "defaultBranch": "main",
+      "pushedAt": "2026-11-24T13:50:24Z",
+      "id": "hide-codexpp-sidebar",
+      "name": "隐藏 Codex++ 侧栏按钮",
+      "version": "1.1.1",
+      "author": "YOUIMARK",
+      "homepage": "",
+      "icon": "",
+      "preview": "",
+      "screenshots": [],
+      "keywords": [],
+      "safetyProfile": {
+        "level": "appearance",
+        "label": "仅改外观",
+        "summary": "仅在界面运行脚本或样式，不启动后台、不接管模型请求、不调用本地接口"
+      },
+      "lowQuality": false
+    },
+    {
       "repo": "130040167/codexpp-session-context-window",
       "url": "https://github.com/130040167/codexpp-session-context-window",
       "owner": "130040167",
@@ -213,33 +213,6 @@
       "name": "会话上下文调节",
       "version": "0.2.5",
       "author": "130040167",
-      "homepage": "",
-      "icon": "",
-      "preview": "",
-      "screenshots": [],
-      "keywords": [],
-      "safetyProfile": {
-        "level": "appearance",
-        "label": "仅改外观",
-        "summary": "仅在界面运行脚本或样式，不启动后台、不接管模型请求、不调用本地接口"
-      },
-      "lowQuality": false
-    },
-    {
-      "repo": "qdkkdq/codexpp-codex-learn-prompt-deck",
-      "url": "https://github.com/qdkkdq/codexpp-codex-learn-prompt-deck",
-      "owner": "qdkkdq",
-      "ownerAvatar": "https://avatars.githubusercontent.com/u/108388684?v=4",
-      "description": "可拖动的六级学习提示词浮窗。滚轮切换，点击展开适用场景和提示词，一键复制。",
-      "stars": 0,
-      "downloads": 107,
-      "license": "MIT",
-      "defaultBranch": "main",
-      "pushedAt": "2026-11-08T16:20:08Z",
-      "id": "codex-prompt-deck",
-      "name": "提示词面板",
-      "version": "1.1.0",
-      "author": "qdkkdq",
       "homepage": "",
       "icon": "",
       "preview": "",
@@ -280,26 +253,24 @@
       "lowQuality": true
     },
     {
-      "repo": "BigPizzaV3/codexpp-rainbow-sidebar-active",
-      "url": "https://github.com/BigPizzaV3/codexpp-rainbow-sidebar-active",
-      "owner": "BigPizzaV3",
-      "ownerAvatar": "https://avatars.githubusercontent.com/u/237402563?v=4",
-      "description": "当左侧目录里的会话正在运行时，让会话标题显示彩虹渐变并持续流动；会话结束后自动恢复。",
+      "repo": "qdkkdq/codexpp-codex-learn-prompt-deck",
+      "url": "https://github.com/qdkkdq/codexpp-codex-learn-prompt-deck",
+      "owner": "qdkkdq",
+      "ownerAvatar": "https://avatars.githubusercontent.com/u/108388684?v=4",
+      "description": "可拖动的六级学习提示词浮窗。滚轮切换，点击展开适用场景和提示词，一键复制。",
       "stars": 0,
-      "downloads": 163,
+      "downloads": 108,
       "license": "MIT",
       "defaultBranch": "main",
-      "pushedAt": "2026-12-06T16:02:04Z",
-      "id": "rainbow-sidebar-active",
-      "name": "运行中会话标题彩虹流光",
-      "version": "0.1.0",
-      "author": "BigPizzaV3",
+      "pushedAt": "2026-11-08T16:20:08Z",
+      "id": "codex-prompt-deck",
+      "name": "提示词面板",
+      "version": "1.1.0",
+      "author": "qdkkdq",
       "homepage": "",
       "icon": "",
-      "preview": "https://raw.githubusercontent.com/BigPizzaV3/codexpp-rainbow-sidebar-active/main/assets/preview.png",
-      "screenshots": [
-        "https://raw.githubusercontent.com/BigPizzaV3/codexpp-rainbow-sidebar-active/main/assets/preview.png"
-      ],
+      "preview": "",
+      "screenshots": [],
       "keywords": [],
       "safetyProfile": {
         "level": "appearance",
@@ -315,7 +286,7 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/55908373?v=4",
       "description": "Adapt chat colors and controls to any active Dream Skin, show the docked sidebar divider, and fix duplicate paint and joined edges without flattening the theme's own shape.",
       "stars": 0,
-      "downloads": 27,
+      "downloads": 28,
       "license": "MIT",
       "defaultBranch": "main",
       "pushedAt": "2026-11-20T11:24:21Z",
@@ -515,58 +486,31 @@
       "lowQuality": false
     },
     {
-      "repo": "BigPizzaV3/codexpp-request-toasts",
-      "url": "https://github.com/BigPizzaV3/codexpp-request-toasts",
+      "repo": "BigPizzaV3/codexpp-rainbow-sidebar-active",
+      "url": "https://github.com/BigPizzaV3/codexpp-rainbow-sidebar-active",
       "owner": "BigPizzaV3",
       "ownerAvatar": "https://avatars.githubusercontent.com/u/237402563?v=4",
-      "description": "每完成一次模型请求，就在 Codex 右下角弹出一条提示（模型、耗时、供应商、token、成败），新的从下面顶上来，旧的逐渐变淡消失。",
+      "description": "当左侧目录里的会话正在运行时，让会话标题显示彩虹渐变并持续流动；会话结束后自动恢复。",
       "stars": 0,
-      "downloads": 7,
+      "downloads": 163,
       "license": "MIT",
       "defaultBranch": "main",
-      "pushedAt": "2026-12-06T16:01:54Z",
-      "id": "request-toasts",
-      "name": "请求滚动提示",
+      "pushedAt": "2026-12-06T16:02:04Z",
+      "id": "rainbow-sidebar-active",
+      "name": "运行中会话标题彩虹流光",
       "version": "0.1.0",
       "author": "BigPizzaV3",
       "homepage": "",
       "icon": "",
-      "preview": "https://raw.githubusercontent.com/BigPizzaV3/codexpp-request-toasts/main/assets/preview.png",
+      "preview": "https://raw.githubusercontent.com/BigPizzaV3/codexpp-rainbow-sidebar-active/main/assets/preview.png",
       "screenshots": [
-        "https://raw.githubusercontent.com/BigPizzaV3/codexpp-request-toasts/main/assets/preview.png"
+        "https://raw.githubusercontent.com/BigPizzaV3/codexpp-rainbow-sidebar-active/main/assets/preview.png"
       ],
       "keywords": [],
       "safetyProfile": {
-        "level": "readonly",
-        "label": "只读本地",
-        "summary": "仅在界面运行并读取 Codex++ 白名单本地只读数据，不改写请求或启动后台进程"
-      },
-      "lowQuality": false
-    },
-    {
-      "repo": "MRLEILOVE/codex-quick-picker",
-      "url": "https://github.com/MRLEILOVE/codex-quick-picker",
-      "owner": "MRLEILOVE",
-      "ownerAvatar": "https://avatars.githubusercontent.com/u/29917093?v=4",
-      "description": "通过 # 打开 MCP，通过 ~ 打开 Skill，两套列表均支持别名、分组、置顶、最近使用和插入模板。",
-      "stars": 0,
-      "downloads": 17,
-      "license": "MIT",
-      "defaultBranch": "main",
-      "pushedAt": "2026-11-19T07:19:23Z",
-      "id": "mcp-picker",
-      "name": "Codex 快捷选择器",
-      "version": "2.0.0",
-      "author": "MRLEILOVE",
-      "homepage": "",
-      "icon": "",
-      "preview": "",
-      "screenshots": [],
-      "keywords": [],
-      "safetyProfile": {
-        "level": "elevated",
-        "label": "高权限",
-        "summary": "含后台进程、钩子、MCP 或模型请求改写能力，请确认信任作者后再安装"
+        "level": "appearance",
+        "label": "仅改外观",
+        "summary": "仅在界面运行脚本或样式，不启动后台、不接管模型请求、不调用本地接口"
       },
       "lowQuality": false
     },
@@ -625,31 +569,58 @@
       "lowQuality": false
     },
     {
-      "repo": "BigPizzaV3/codexpp-rice-maid-pet",
-      "url": "https://github.com/BigPizzaV3/codexpp-rice-maid-pet",
-      "owner": "BigPizzaV3",
-      "ownerAvatar": "https://avatars.githubusercontent.com/u/237402563?v=4",
-      "description": "参考角色的可拖动悬浮桌宠。每次模型请求夹起一口白米饭，支持位置记忆、显示开关和手动喂饭；不读取聊天内容。",
+      "repo": "MRLEILOVE/codex-quick-picker",
+      "url": "https://github.com/MRLEILOVE/codex-quick-picker",
+      "owner": "MRLEILOVE",
+      "ownerAvatar": "https://avatars.githubusercontent.com/u/29917093?v=4",
+      "description": "通过 # 打开 MCP，通过 ~ 打开 Skill，两套列表均支持别名、分组、置顶、最近使用和插入模板。",
       "stars": 0,
-      "downloads": 4,
+      "downloads": 17,
       "license": "MIT",
       "defaultBranch": "main",
-      "pushedAt": "2026-12-06T16:01:58Z",
-      "id": "rice-maid-pet",
-      "name": "大肥鱼吃米饭桌宠",
-      "version": "1.0.2",
-      "author": "BigPizzaV3",
+      "pushedAt": "2026-11-19T07:19:23Z",
+      "id": "mcp-picker",
+      "name": "Codex 快捷选择器",
+      "version": "2.0.0",
+      "author": "MRLEILOVE",
       "homepage": "",
       "icon": "",
-      "preview": "https://raw.githubusercontent.com/BigPizzaV3/codexpp-rice-maid-pet/main/assets/preview.png",
-      "screenshots": [
-        "https://raw.githubusercontent.com/BigPizzaV3/codexpp-rice-maid-pet/main/assets/preview.png"
-      ],
+      "preview": "",
+      "screenshots": [],
       "keywords": [],
       "safetyProfile": {
         "level": "elevated",
         "label": "高权限",
         "summary": "含后台进程、钩子、MCP 或模型请求改写能力，请确认信任作者后再安装"
+      },
+      "lowQuality": false
+    },
+    {
+      "repo": "BigPizzaV3/codexpp-request-toasts",
+      "url": "https://github.com/BigPizzaV3/codexpp-request-toasts",
+      "owner": "BigPizzaV3",
+      "ownerAvatar": "https://avatars.githubusercontent.com/u/237402563?v=4",
+      "description": "每完成一次模型请求，就在 Codex 右下角弹出一条提示（模型、耗时、供应商、token、成败），新的从下面顶上来，旧的逐渐变淡消失。",
+      "stars": 0,
+      "downloads": 7,
+      "license": "MIT",
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-06T16:01:54Z",
+      "id": "request-toasts",
+      "name": "请求滚动提示",
+      "version": "0.1.0",
+      "author": "BigPizzaV3",
+      "homepage": "",
+      "icon": "",
+      "preview": "https://raw.githubusercontent.com/BigPizzaV3/codexpp-request-toasts/main/assets/preview.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/BigPizzaV3/codexpp-request-toasts/main/assets/preview.png"
+      ],
+      "keywords": [],
+      "safetyProfile": {
+        "level": "readonly",
+        "label": "只读本地",
+        "summary": "仅在界面运行并读取 Codex++ 白名单本地只读数据，不改写请求或启动后台进程"
       },
       "lowQuality": false
     },
@@ -688,6 +659,35 @@
       "lowQuality": false
     },
     {
+      "repo": "BigPizzaV3/codexpp-rice-maid-pet",
+      "url": "https://github.com/BigPizzaV3/codexpp-rice-maid-pet",
+      "owner": "BigPizzaV3",
+      "ownerAvatar": "https://avatars.githubusercontent.com/u/237402563?v=4",
+      "description": "参考角色的可拖动悬浮桌宠。每次模型请求夹起一口白米饭，支持位置记忆、显示开关和手动喂饭；不读取聊天内容。",
+      "stars": 0,
+      "downloads": 4,
+      "license": "MIT",
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-06T16:01:58Z",
+      "id": "rice-maid-pet",
+      "name": "大肥鱼吃米饭桌宠",
+      "version": "1.0.2",
+      "author": "BigPizzaV3",
+      "homepage": "",
+      "icon": "",
+      "preview": "https://raw.githubusercontent.com/BigPizzaV3/codexpp-rice-maid-pet/main/assets/preview.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/BigPizzaV3/codexpp-rice-maid-pet/main/assets/preview.png"
+      ],
+      "keywords": [],
+      "safetyProfile": {
+        "level": "elevated",
+        "label": "高权限",
+        "summary": "含后台进程、钩子、MCP 或模型请求改写能力，请确认信任作者后再安装"
+      },
+      "lowQuality": false
+    },
+    {
       "repo": "EntID-Ke/codexpp-native-imagegen-compat",
       "url": "https://github.com/EntID-Ke/codexpp-native-imagegen-compat",
       "owner": "EntID-Ke",
@@ -711,35 +711,6 @@
         "level": "elevated",
         "label": "高权限",
         "summary": "含后台进程、钩子、MCP 或模型请求改写能力，请确认信任作者后再安装"
-      },
-      "lowQuality": false
-    },
-    {
-      "repo": "BigPizzaV3/codexpp-rainbow-context-bar",
-      "url": "https://github.com/BigPizzaV3/codexpp-rainbow-context-bar",
-      "owner": "BigPizzaV3",
-      "ownerAvatar": "https://avatars.githubusercontent.com/u/237402563?v=4",
-      "description": "将输入区的上下文用量圆环改为彩虹渐变进度条，实时显示实际用量百分比，保留原有悬停详情。",
-      "stars": 0,
-      "downloads": 136,
-      "license": "MIT",
-      "defaultBranch": "main",
-      "pushedAt": "2026-12-06T16:02:01Z",
-      "id": "rainbow-context-bar",
-      "name": "彩虹上下文进度条",
-      "version": "0.1.0",
-      "author": "BigPizzaV3",
-      "homepage": "",
-      "icon": "",
-      "preview": "https://raw.githubusercontent.com/BigPizzaV3/codexpp-rainbow-context-bar/main/assets/preview.png",
-      "screenshots": [
-        "https://raw.githubusercontent.com/BigPizzaV3/codexpp-rainbow-context-bar/main/assets/preview.png"
-      ],
-      "keywords": [],
-      "safetyProfile": {
-        "level": "appearance",
-        "label": "仅改外观",
-        "summary": "仅在界面运行脚本或样式，不启动后台、不接管模型请求、不调用本地接口"
       },
       "lowQuality": false
     },
@@ -794,6 +765,35 @@
         "level": "elevated",
         "label": "高权限",
         "summary": "含后台进程、钩子、MCP 或模型请求改写能力，请确认信任作者后再安装"
+      },
+      "lowQuality": false
+    },
+    {
+      "repo": "BigPizzaV3/codexpp-rainbow-context-bar",
+      "url": "https://github.com/BigPizzaV3/codexpp-rainbow-context-bar",
+      "owner": "BigPizzaV3",
+      "ownerAvatar": "https://avatars.githubusercontent.com/u/237402563?v=4",
+      "description": "将输入区的上下文用量圆环改为彩虹渐变进度条，实时显示实际用量百分比，保留原有悬停详情。",
+      "stars": 0,
+      "downloads": 136,
+      "license": "MIT",
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-06T16:02:01Z",
+      "id": "rainbow-context-bar",
+      "name": "彩虹上下文进度条",
+      "version": "0.1.0",
+      "author": "BigPizzaV3",
+      "homepage": "",
+      "icon": "",
+      "preview": "https://raw.githubusercontent.com/BigPizzaV3/codexpp-rainbow-context-bar/main/assets/preview.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/BigPizzaV3/codexpp-rainbow-context-bar/main/assets/preview.png"
+      ],
+      "keywords": [],
+      "safetyProfile": {
+        "level": "appearance",
+        "label": "仅改外观",
+        "summary": "仅在界面运行脚本或样式，不启动后台、不接管模型请求、不调用本地接口"
       },
       "lowQuality": false
     }

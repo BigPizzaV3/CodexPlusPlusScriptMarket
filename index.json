@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-11-02T11:20:36.000Z",
+  "updated_at": "2026-12-06T15:38:00.000Z",
   "scripts": [
     {
       "id": "codex-relay-balance",
@@ -343,33 +343,6 @@
       ]
     },
     {
-      "id": "codex-native-navigation",
-      "name": "Codex 原生导航与中文补全",
-      "description": "开启 Codex 内置侧边栏导航功能，以及启用和补全中文界面。中文补全跟随 Codex 当前语言，仅在简体中文界面生效；切换 English 时恢复英文。",
-      "version": "3.2.0",
-      "author": "Codex++ Community",
-      "tags": [
-        "codex",
-        "navigation",
-        "sidebar",
-        "i18n",
-        "zh-CN"
-      ],
-      "homepage": "https://github.com/BigPizzaV3/CodexPlusPlusScriptMarket",
-      "script_url": "https://raw.githubusercontent.com/BigPizzaV3/CodexPlusPlusScriptMarket/main/scripts/codex-native-navigation.js",
-      "sha256": "f422524e40c0a50c0f03c916eb9312080169cd391962c21b7ce67bc68008f773",
-      "requirements": [
-        "Codex++ 用户脚本环境",
-        "支持原生侧边栏导航及国际化的 Codex 桌面版"
-      ],
-      "limitations": [
-        "依赖 Codex 内部功能开关与设置页面结构，应用更新可能影响兼容性",
-        "优先使用官方翻译，仅补全已核对的设置页漏译，不翻译聊天内容、代码或输入框",
-        "补全仅针对简体中文；自动检测解析为简体中文时也会生效，其他语言保留应用原文",
-        "请勿同时启用旧版同名脚本，以免旧版无条件中文替换干扰语言切换"
-      ]
-    },
-    {
       "id": "codex-rtl-text",
       "name": "Codex RTL Text",
       "description": "阿拉伯语、希伯来语、波斯语等从右往左书写的文字，在对话和输入框里按段落自动从右往左显示并靠右对齐；中英文段落与代码保持不变。",
@@ -399,7 +372,13 @@
       "description": "在发送前增强 Codex 输入框中的提示词，支持 OpenAI 兼容和 Anthropic API，并提供还原及保守回填。",
       "version": "1.0.1",
       "author": "Meowv",
-      "tags": ["prompt", "productivity", "llm", "openai", "anthropic"],
+      "tags": [
+        "prompt",
+        "productivity",
+        "llm",
+        "openai",
+        "anthropic"
+      ],
       "homepage": "https://github.com/Meowv/prompt",
       "script_url": "https://raw.githubusercontent.com/BigPizzaV3/CodexPlusPlusScriptMarket/main/scripts/prompt-enhancement.js",
       "sha256": "77fb2fb5e147a8822df7ddbcee9e947b7647cc2ce4a382c456cb079cd15edf89",
@@ -415,20 +394,6 @@
     }
   ],
   "packages": [
-    {
-      "kind": "package",
-      "id": "ice-tea-voice-button",
-      "name": "冰红茶语音按钮",
-      "description": "将语音输入按钮的麦克风图标替换为冰红茶瓶身，保留原有语音输入功能。",
-      "version": "0.1.0",
-      "author": "BigPizzaV3",
-      "homepage": "https://github.com/BigPizzaV3/codexpp-ice-tea-voice-button",
-      "updated_at": "2026-10-30T20:49:36.000Z",
-      "repo": "BigPizzaV3/codexpp-ice-tea-voice-button",
-      "tag": "v0.1.0",
-      "sha": "982464b5a0eacebd223cd6975ba37e68840138a8",
-      "official": false
-    },
     {
       "kind": "package",
       "id": "request-toasts",
@@ -457,5 +422,8 @@
       "sha": "daefa4858f9e0c654208f3ba1a23d19e3375538c",
       "official": true
     }
+  ],
+  "blocked": [
+    "BigPizzaV3/codexpp-publish-smoke-test"
   ]
 }

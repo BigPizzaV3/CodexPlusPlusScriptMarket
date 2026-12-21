@@ -97,7 +97,7 @@ function tokenCountRow(timestamp, total, last, model = "") {
 const runtime = createRuntime();
 const api = runtime.api;
 const test = api.__test;
-assert.equal(api.version, "1.4.19");
+assert.equal(api.version, "1.4.20");
 
 const today = new Date();
 today.setHours(10, 0, 0, 0);

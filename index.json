@@ -115,7 +115,7 @@
       "id": "codex-daily-token-usage",
       "name": "Codex Daily Token Usage",
       "description": "每日 Token 统计，近 5 日滚动存储，支持新版 RPC 历史回填与长任务跨日增量，提供深色模式、Model 价格、成本估算、趋势明细和分享图",
-      "version": "1.4.19",
+      "version": "1.4.20",
       "author": "kts-kris",
       "tags": [
         "codex",
@@ -127,7 +127,7 @@
       ],
       "homepage": "",
       "script_url": "https://raw.githubusercontent.com/BigPizzaV3/CodexPlusPlusScriptMarket/main/scripts/codex-daily-token-usage.js",
-      "sha256": "7be784882ab80103acf9c6dd788e76feb02e776aea82145f80e2ed745212dec5"
+      "sha256": "45fcfd65fab76881132cd497786d8d2f1c3c4a11fb97e907fcbb3dd715d96e36"
     },
     {
       "id": "codex-list-pagebuster",

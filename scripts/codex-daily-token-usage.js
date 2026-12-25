@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Codex Daily Token Usage
 // @namespace    codex-plus-plus
-// @version      1.4.19
+// @version      1.4.20
 // @description  每日 Token 统计，近 5 日滚动存储，优先复用已有采集，必要时回填本机历史 session，支持 Model 价格、成本估算、日期切换、5 日趋势与分享图。
 // @match        app://-/*
 // @run-at       document-start
@@ -10,7 +10,7 @@
 (() => {
   "use strict";
 
-  const VERSION = "1.4.19";
+  const VERSION = "1.4.20";
   const API_KEY = "__codexDailyTokenUsage";
   const SOURCE_API_KEY = "__codexTokenUsage";
   const STORAGE_KEY = "__codexDailyTokenUsageV1";
@@ -27,6 +27,7 @@
   const HEADER_TOOLBAR_CLASS_SELECTOR = '[class*="ms-auto"][class*="shrink-0"][class*="items-center"]';
   const TOP_OBSTACLE_SELECTOR = `button,[role='button'],input,select,textarea,a[href],#${CODEX_PLUS_MENU_ID},[data-testid]`;
   const POLL_INTERVAL_MS = 1000;
+  const LAYOUT_INTERVAL_MS = 200;
   const RETAIN_DAYS = 5;
   const MAX_TURNS_PER_DAY = 2000;
   const MAX_TOOL_CALLS_PER_DAY = 500;
@@ -139,6 +140,8 @@
   const DOM_TOOL_DESCRIPTORS = [
     { selector: '[data-testid="exec-shell-body"]', testId: "exec-shell-body", kind: "plugin", name: "exec_command" },
   ];
+  const DOM_TOOL_SELECTOR = DOM_TOOL_DESCRIPTORS.map((item) => item.selector).join(",");
+  const LAYOUT_SELECTOR = [APP_MENU_TOP_BAR_SELECTOR, LEGACY_APP_HEADER_SELECTOR, NATIVE_APP_HEADER_SELECTOR, `#${CODEX_PLUS_MENU_ID}`].join(",");
 
   const previous = window[API_KEY];
   if (previous && typeof previous.destroy === "function") {
@@ -153,6 +156,11 @@
   let panel = null;
   let style = null;
   let observer = null;
+  let headerObserver = null;
+  let layoutHeader = null;
+  let layoutMenu = null;
+  let layoutTimer = null;
+  let lastLayoutAt = -Infinity;
   let resizeObserver = null;
   let layoutRaf = 0;
   let pollTimer = null;
@@ -5064,17 +5072,16 @@
     return nativeHeaders[0]?.node || null;
   }
 
-  function isTopChromeObstacleNode(node, style) {
+  function isTopChromeObstacleNode(node, style, header) {
     if (!node) return false;
     if (node.id === CODEX_PLUS_MENU_ID || node.closest?.(`#${CODEX_PLUS_MENU_ID}`)) return true;
     if (node.matches?.(APP_HEADER_SURFACE_SELECTOR)) return false;
     if (!isPrimaryTopObstacleNode(node) && style?.pointerEvents === "none") return false;
-    const header = findAppHeaderElement();
     if (header?.contains?.(node)) return true;
     return style?.position === "fixed" || style?.position === "sticky";
   }
 
-  function collectTopObstacleEntries() {
+  function collectTopObstacleEntries(header = findAppHeaderElement()) {
     if (!document.body?.querySelectorAll) return [];
     const entries = Array.from(document.body.querySelectorAll(TOP_OBSTACLE_SELECTOR))
       .filter((node) => !root?.contains(node) && !panel?.contains(node))
@@ -5085,7 +5092,7 @@
         if (rect.width > innerWidth * 0.85 || rect.height > FLOATING_SCAN_TOP) return null;
         const style = typeof getComputedStyle === "function" ? getComputedStyle(node) : null;
         if (style && (style.display === "none" || style.visibility === "hidden" || style.opacity === "0")) return null;
-        if (!isTopChromeObstacleNode(node, style)) return null;
+        if (!isTopChromeObstacleNode(node, style, header)) return null;
         return { node, rect };
       })
       .filter(Boolean);
@@ -5105,12 +5112,45 @@
   }
 
   function scheduleMountRoot() {
-    if (destroyed || layoutRaf) return;
+    if (destroyed || document.hidden || layoutTimer !== null || layoutRaf) return;
+    // 保留最后一次变化，持续更新时也不让布局测量占用每一帧。
+    const wait = LAYOUT_INTERVAL_MS - (performance.now() - lastLayoutAt);
+    if (wait > 0) {
+      layoutTimer = window.setTimeout(() => {
+        layoutTimer = null;
+        scheduleMountRoot();
+      }, Math.ceil(wait));
+      return;
+    }
     const run = () => {
       layoutRaf = 0;
-      mountRoot();
+      if (!document.hidden) mountRoot();
     };
     layoutRaf = typeof window.requestAnimationFrame === "function" ? window.requestAnimationFrame(run) : window.setTimeout(run, 16);
+  }
+
+  function handleBodyChanges(records) {
+    if (destroyed || document.hidden) return;
+    if (!root.isConnected || layoutHeader?.isConnected === false || layoutMenu?.isConnected === false) {
+      scheduleMountRoot();
+    }
+    // 正文中只检查新增的元素子树，略过流式文本和统计组件自身的更新。
+    for (const { target, addedNodes } of records) {
+      if (root.contains(target) || panel.contains(target)) continue;
+      for (const node of addedNodes) {
+        if (node.nodeType !== 1 || node === root || node === panel) continue;
+        if (target === document.body || node.matches(LAYOUT_SELECTOR) || node.querySelector(LAYOUT_SELECTOR)) {
+          scheduleMountRoot();
+        }
+        if (node.matches(DOM_TOOL_SELECTOR) || node.querySelector(DOM_TOOL_SELECTOR)) scheduleDomToolScan();
+      }
+    }
+  }
+
+  function handleVisibilityChange() {
+    if (document.hidden) return;
+    scheduleMountRoot();
+    scheduleDomToolScan(0);
   }
 
   function scheduleDomToolScan(delayMs = 120) {
@@ -5139,10 +5179,23 @@
     }
   }
 
-  function updateLayoutResizeObservers(obstacleEntries = []) {
-    observeLayoutNode(document.body);
-    observeLayoutNode(findAppHeaderElement());
-    observeLayoutNode(document.getElementById(CODEX_PLUS_MENU_ID));
+  function updateLayoutResizeObservers(header, obstacleEntries) {
+    const menu = document.getElementById(CODEX_PLUS_MENU_ID);
+    if (layoutHeader !== header || layoutMenu !== menu) {
+      layoutHeader = header;
+      layoutMenu = menu;
+      headerObserver?.disconnect();
+      headerObserver = new MutationObserver(scheduleMountRoot);
+      for (const node of [header, menu]) {
+        if (!node) continue;
+        headerObserver.observe(node, {
+          childList: true, subtree: true, attributes: true,
+          attributeFilter: ["hidden", "aria-hidden", "data-state", "class", "style"],
+        });
+      }
+    }
+    observeLayoutNode(header);
+    observeLayoutNode(menu);
     for (const entry of obstacleEntries) observeLayoutNode(entry.node);
   }
 
@@ -5185,8 +5238,7 @@
     return !!button.closest?.(HEADER_TOOLBAR_CLASS_SELECTOR);
   }
 
-  function findHeaderToolbarAnchor() {
-    const header = findAppHeaderElement();
+  function findHeaderToolbarAnchor(header) {
     if (!header) return null;
     const title = headerTitleRegion(header);
     const toolbarButtons = Array.from(header.querySelectorAll("button"))
@@ -5201,12 +5253,12 @@
     return { rect: anchor.rect, gap };
   }
 
-  function collectFloatingAnchors() {
+  function collectFloatingAnchors(header) {
     const anchors = [];
     const plusMenu = document.getElementById(CODEX_PLUS_MENU_ID);
     const plusMenuRect = visibleTopRect(plusMenu);
     if (plusMenuRect) anchors.push({ rect: plusMenuRect, gap: FLOATING_SAFE_GAP, mode: "hard" });
-    const headerAnchor = findHeaderToolbarAnchor();
+    const headerAnchor = findHeaderToolbarAnchor(header);
     if (headerAnchor) anchors.push({ ...headerAnchor, mode: "hard" });
     return anchors;
   }
@@ -5245,6 +5297,7 @@
 
   function mountRoot() {
     if (!root || destroyed || !document.body) return;
+    lastLayoutAt = performance.now();
     const toolbar = findToolbar();
 
     if (toolbar) {
@@ -5254,28 +5307,29 @@
       return;
     }
 
-    root.classList.add("codex-daily-floating");
+    if (!root.classList.contains("codex-daily-floating")) root.classList.add("codex-daily-floating");
     if (root.parentElement !== document.body) {
       document.body.appendChild(root);
     }
-    root.dataset.layout = "top-toolbar";
+    if (root.dataset.layout !== "top-toolbar") root.dataset.layout = "top-toolbar";
     const rect = root.getBoundingClientRect();
-    const obstacleEntries = collectTopObstacleEntries();
-    updateLayoutResizeObservers(obstacleEntries);
+    const header = findAppHeaderElement();
+    const obstacleEntries = collectTopObstacleEntries(header);
+    updateLayoutResizeObservers(header, obstacleEntries);
     const layout = resolveFloatingLayout(
       rect.width || FLOATING_MIN_WIDTH,
       rect.height || FLOATING_HEIGHT,
       innerWidth,
       innerHeight,
       obstacleEntries.map((entry) => entry.rect),
-      collectFloatingAnchors()
+      collectFloatingAnchors(header)
     );
     root.style.top = `${Math.round(layout.top)}px`;
     root.style.right = `${Math.ceil(layout.right)}px`;
     root.style.left = "auto";
     root.style.bottom = "auto";
     root.style.transform = "none";
-    root.dataset.layout = layout.compact ? "compact-icon" : "top-toolbar";
+    if (layout.compact) root.dataset.layout = "compact-icon";
     if (panel?.classList.contains("is-visible")) positionPanel();
   }
 
@@ -5407,7 +5461,12 @@
     const connected = sourceMode === "external" || sourceMode === "standalone";
     root.classList.toggle("is-connected", connected);
     panel?.classList.toggle("is-connected", connected);
-    root.querySelector(".codex-daily-total").textContent = formatCompact(todaySnapshot.total);
+    const totalLabel = root.querySelector(".codex-daily-total");
+    const totalText = formatCompact(todaySnapshot.total);
+    if (totalLabel.textContent !== totalText) {
+      totalLabel.textContent = totalText;
+      scheduleMountRoot();
+    }
     panel.querySelector(".codex-daily-title").textContent =
       selectedDateKey === todayKey ? "今日 Token 用量" : "Token 用量";
     panel.querySelector(".codex-daily-hero").textContent = formatExact(snapshot.total);
@@ -5475,7 +5534,6 @@
     const changed = sourceChanged || domToolChanged;
     const signature = renderStateSignature(currentDateKey, selectedDateKey);
     if (signature !== lastRenderSignature) {
-      mountRoot();
       render({ animate: changed });
     }
     return aggregateDay();
@@ -5496,6 +5554,7 @@
     if (midnightTimer) window.clearTimeout(midnightTimer);
     if (historyBackfillTimer) window.clearTimeout(historyBackfillTimer);
     if (domToolScanTimer) window.clearTimeout(domToolScanTimer);
+    if (layoutTimer !== null) window.clearTimeout(layoutTimer);
     if (closeTimer) window.clearTimeout(closeTimer);
     if (shareFeedbackTimer) window.clearTimeout(shareFeedbackTimer);
     if (layoutRaf) {
@@ -5504,8 +5563,10 @@
       layoutRaf = 0;
     }
     observer?.disconnect();
+    headerObserver?.disconnect();
     resizeObserver?.disconnect();
     restoreStandaloneCapture();
+    document.removeEventListener("visibilitychange", handleVisibilityChange);
     document.removeEventListener("pointerdown", handleDocumentPointerDown, true);
     window.removeEventListener("resize", handleWindowResize);
     root?.remove();
@@ -5623,16 +5684,9 @@
     mountRoot();
     refresh();
 
-    observer = new MutationObserver(() => {
-      scheduleMountRoot();
-      scheduleDomToolScan();
-    });
-    observer.observe(document.documentElement, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["aria-hidden", "class", "data-state", "hidden", "style"],
-    });
+    observer = new MutationObserver(handleBodyChanges);
+    observer.observe(document.body, { childList: true, subtree: true });
+    document.addEventListener("visibilitychange", handleVisibilityChange);
     document.addEventListener("pointerdown", handleDocumentPointerDown, true);
     window.addEventListener("resize", handleWindowResize);
     pollTimer = window.setInterval(refresh, POLL_INTERVAL_MS);

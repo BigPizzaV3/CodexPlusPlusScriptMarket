@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Codex Relay Balance
 // @namespace    codex-plus-plus
-// @version      0.3.7
+// @version      0.3.8
 // @description  通用中转站余额与模型用量监控，支持手动配置接口、日期范围、Token 明细和实际扣费倍率。
 // @match        app://-/*
 // @run-at       document-start
@@ -10,7 +10,7 @@
 (() => {
   "use strict";
 
-  const VERSION = "0.3.7";
+  const VERSION = "0.3.8";
   const API_KEY = "__codexRelayBalanceScript";
   const ROOT_ID = "codex-relay-balance-script";
   const PANEL_ID = "codex-relay-balance-panel";
@@ -1512,6 +1512,8 @@
     const port = channel.port1;
     const localRoot = {
       services: {
+        // 接收桌面端的系统主题通知，余额查询继续等待接口响应。
+        desktopShell: { systemThemeChanged() {} },
         appUpdates: { stateChanged() {} },
         downloads: { stateChanged() {}, lifecycleChanged() {} },
       },

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T19:45:54.003Z",
+  "generatedAt": "2026-12-27T23:51:43.838Z",
   "total": 50,
   "entries": [
     {
@@ -37,7 +37,7 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/70144849?v=4",
       "description": "为 Codex 会话压缩或移除较早的历史图片，减少本地 rollout 文件体积与后续请求负担",
       "stars": 2,
-      "downloads": 265,
+      "downloads": 266,
       "license": "AGPL-3.0",
       "defaultBranch": "main",
       "pushedAt": "2026-12-21T03:46:05Z",
@@ -99,7 +99,7 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/54494427?v=4",
       "description": "在 Codex++ 输入栏下方实时显示吞吐速度（tok/s）、缓存命中率与累计消耗量，悬停可查看工具耗时、上下文占用、单次调用柱状图、TOP 3 消耗及多时段统计。",
       "stars": 1,
-      "downloads": 965,
+      "downloads": 966,
       "license": "MIT",
       "defaultBranch": "main",
       "pushedAt": "2026-11-18T01:07:13Z",
@@ -159,7 +159,7 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/259767237?v=4",
       "description": "把 DSH 像素外观主题迁移到 Codex：像素动画、响应光晕、静态背景、内容引导主题与界面材质。",
       "stars": 1,
-      "downloads": 55,
+      "downloads": 56,
       "license": "MIT",
       "defaultBranch": "main",
       "pushedAt": "2026-12-26T06:53:53Z",
@@ -242,33 +242,6 @@
       "lowQuality": false
     },
     {
-      "repo": "130040167/codexpp-hide-sidebar-recommendations",
-      "url": "https://github.com/130040167/codexpp-hide-sidebar-recommendations",
-      "owner": "130040167",
-      "ownerAvatar": "https://avatars.githubusercontent.com/u/57294511?v=4",
-      "description": "隐藏 Codex 侧边栏中的 Codex++「推荐内容」入口。停用拓展即可恢复。",
-      "stars": 1,
-      "downloads": 223,
-      "license": "MIT",
-      "defaultBranch": "main",
-      "pushedAt": "2026-11-26T07:28:18Z",
-      "id": "hide-sidebar-recommendations",
-      "name": "隐藏侧边栏推荐内容",
-      "version": "1.0.0",
-      "author": "130040167",
-      "homepage": "",
-      "icon": "",
-      "preview": "",
-      "screenshots": [],
-      "keywords": [],
-      "safetyProfile": {
-        "level": "appearance",
-        "label": "仅改外观",
-        "summary": "仅在界面运行脚本或样式，不启动后台、不接管模型请求、不调用本地接口"
-      },
-      "lowQuality": false
-    },
-    {
       "repo": "BingGanLove/codexpp-codexpp-model-first",
       "url": "https://github.com/BingGanLove/codexpp-codexpp-model-first",
       "owner": "BingGanLove",
@@ -328,13 +301,40 @@
       "lowQuality": false
     },
     {
+      "repo": "130040167/codexpp-hide-sidebar-recommendations",
+      "url": "https://github.com/130040167/codexpp-hide-sidebar-recommendations",
+      "owner": "130040167",
+      "ownerAvatar": "https://avatars.githubusercontent.com/u/57294511?v=4",
+      "description": "隐藏 Codex 侧边栏中的 Codex++「推荐内容」入口。停用拓展即可恢复。",
+      "stars": 1,
+      "downloads": 223,
+      "license": "MIT",
+      "defaultBranch": "main",
+      "pushedAt": "2026-11-26T07:28:18Z",
+      "id": "hide-sidebar-recommendations",
+      "name": "隐藏侧边栏推荐内容",
+      "version": "1.0.0",
+      "author": "130040167",
+      "homepage": "",
+      "icon": "",
+      "preview": "",
+      "screenshots": [],
+      "keywords": [],
+      "safetyProfile": {
+        "level": "appearance",
+        "label": "仅改外观",
+        "summary": "仅在界面运行脚本或样式，不启动后台、不接管模型请求、不调用本地接口"
+      },
+      "lowQuality": false
+    },
+    {
       "repo": "130040167/codexpp-usage-ledger",
       "url": "https://github.com/130040167/codexpp-usage-ledger",
       "owner": "130040167",
       "ownerAvatar": "https://avatars.githubusercontent.com/u/57294511?v=4",
       "description": "查看 Codex 的 Token 用量、估算费用和工具调用；完整功能需等待 Codex++ 宿主更新。",
       "stars": 1,
-      "downloads": 340,
+      "downloads": 341,
       "license": "MIT",
       "defaultBranch": "main",
       "pushedAt": "2026-12-25T19:30:53Z",
@@ -365,7 +365,7 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/164591949?v=4",
       "description": "在输入框下方显示解码速度、缓存命中率、Token 用量和上下文占用，提供 DSH 风格的紧凑明细浮层。数据来自本机 Codex 会话与请求记录，不改变请求内容。",
       "stars": 1,
-      "downloads": 364,
+      "downloads": 366,
       "license": "AGPL-3.0",
       "defaultBranch": "main",
       "pushedAt": "2026-12-04T13:55:21Z",
@@ -513,42 +513,6 @@
       "lowQuality": false
     },
     {
-      "repo": "Meoghan/codexpp-model-usage-dashboard",
-      "url": "https://github.com/Meoghan/codexpp-model-usage-dashboard",
-      "owner": "Meoghan",
-      "ownerAvatar": "https://avatars.githubusercontent.com/u/201325630?v=4",
-      "description": "在 Codex++ 中查看 Codex 每轮 Token 和蚂蚁 MaaS Token Plan Agent 剩余积分。余额由本机后台直接读取，不经过模型，不消耗对话 Token。",
-      "stars": 0,
-      "downloads": 7,
-      "license": "MIT",
-      "defaultBranch": "main",
-      "pushedAt": "2026-12-22T14:05:36Z",
-      "id": "model-usage-dashboard",
-      "name": "蚂蚁额度",
-      "version": "1.1.0",
-      "author": "Meoghan",
-      "homepage": "https://github.com/Meoghan/codexpp-model-usage-dashboard",
-      "icon": "https://raw.githubusercontent.com/Meoghan/codexpp-model-usage-dashboard/main/assets/icon.svg",
-      "preview": "https://raw.githubusercontent.com/Meoghan/codexpp-model-usage-dashboard/main/assets/preview.png",
-      "screenshots": [
-        "https://raw.githubusercontent.com/Meoghan/codexpp-model-usage-dashboard/main/assets/preview.png"
-      ],
-      "keywords": [
-        "codex",
-        "ant-maas",
-        "token-plan",
-        "usage",
-        "token-usage",
-        "codexpp-extension"
-      ],
-      "safetyProfile": {
-        "level": "elevated",
-        "label": "高权限",
-        "summary": "含后台进程、钩子、MCP 或模型请求改写能力，请确认信任作者后再安装"
-      },
-      "lowQuality": false
-    },
-    {
       "repo": "phos9herus/codexpp-qwen-image-studio",
       "url": "https://github.com/phos9herus/codexpp-qwen-image-studio",
       "owner": "phos9herus",
@@ -576,6 +540,42 @@
         "图像编辑",
         "阿里云百炼",
         "参考图"
+      ],
+      "safetyProfile": {
+        "level": "elevated",
+        "label": "高权限",
+        "summary": "含后台进程、钩子、MCP 或模型请求改写能力，请确认信任作者后再安装"
+      },
+      "lowQuality": false
+    },
+    {
+      "repo": "Meoghan/codexpp-model-usage-dashboard",
+      "url": "https://github.com/Meoghan/codexpp-model-usage-dashboard",
+      "owner": "Meoghan",
+      "ownerAvatar": "https://avatars.githubusercontent.com/u/201325630?v=4",
+      "description": "在 Codex++ 中查看 Codex 每轮 Token 和蚂蚁 MaaS Token Plan Agent 剩余积分。余额由本机后台直接读取，不经过模型，不消耗对话 Token。",
+      "stars": 0,
+      "downloads": 7,
+      "license": "MIT",
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-22T14:05:36Z",
+      "id": "model-usage-dashboard",
+      "name": "蚂蚁额度",
+      "version": "1.1.0",
+      "author": "Meoghan",
+      "homepage": "https://github.com/Meoghan/codexpp-model-usage-dashboard",
+      "icon": "https://raw.githubusercontent.com/Meoghan/codexpp-model-usage-dashboard/main/assets/icon.svg",
+      "preview": "https://raw.githubusercontent.com/Meoghan/codexpp-model-usage-dashboard/main/assets/preview.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/Meoghan/codexpp-model-usage-dashboard/main/assets/preview.png"
+      ],
+      "keywords": [
+        "codex",
+        "ant-maas",
+        "token-plan",
+        "usage",
+        "token-usage",
+        "codexpp-extension"
       ],
       "safetyProfile": {
         "level": "elevated",
@@ -790,7 +790,7 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/28332620?v=4",
       "description": "在 Codex 左侧图标栏直接打开 Qwen Token Plan 用量面板：Credits、剩余额度、重置时间、席位、账单余额和本机趋势。数据由本机后台直接请求阿里云，不经过模型，不消耗对话流量。",
       "stars": 0,
-      "downloads": 41,
+      "downloads": 42,
       "license": "MIT",
       "defaultBranch": "main",
       "pushedAt": "2026-11-14T14:52:46Z",
@@ -990,7 +990,7 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/148292178?v=4",
       "description": "只留下原生消息和输入框。通过 Codex++ 菜单、/zen 或 Mod+Alt+Z 切换，左上角可退出。",
       "stars": 0,
-      "downloads": 50,
+      "downloads": 51,
       "license": "MIT",
       "defaultBranch": "main",
       "pushedAt": "2026-12-08T12:51:36Z",
@@ -1356,7 +1356,7 @@
       "ownerAvatar": "https://avatars.githubusercontent.com/u/57294511?v=4",
       "description": "在输入框旁查看请求进度、输出速度、Token 用量与缓存命中，按会话调节上下文和提前压缩阈值。底部栏、请求状态栏可独立显示。基于 sueenthear/codexpp-usage-statusline 二创。",
       "stars": 0,
-      "downloads": 266,
+      "downloads": 268,
       "license": "AGPL-3.0",
       "defaultBranch": "main",
       "pushedAt": "2026-12-22T15:05:16Z",
